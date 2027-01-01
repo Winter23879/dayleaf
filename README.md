@@ -1,6 +1,6 @@
 # DayLeaf
 
-[Visit the website](https://winter23879.github.io/dayleaf/) to preview the app and download DayLeaf 1.2.1 for Windows.
+[Visit the website](https://dayleafplanner.pages.dev/) to preview the app and download DayLeaf 1.2.1 for Windows.
 
 - [Windows installer](https://github.com/Winter23879/dayleaf/releases/download/v1.2.1/DayLeaf-Setup.exe)
 - [Portable ZIP](https://github.com/Winter23879/dayleaf/releases/download/v1.2.1/DayLeaf-Windows-x64.zip)
