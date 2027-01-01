@@ -1,7 +1,7 @@
 {
-  "version": "1.4.0",
-  "url": "https://github.com/Winter23879/dayleaf/releases/download/v1.4.0/DayLeaf-Setup.exe",
+  "version": "1.4.1",
+  "url": "https://github.com/Winter23879/dayleaf/releases/download/v1.4.1/DayLeaf-Setup.exe",
   "page": "https://github.com/Winter23879/dayleaf/releases/latest",
-  "sha256": "d9243261c8835a65b546254663681268ba9bf76cd74e4c9702086375e5f73b22",
-  "notes": "Shared plans across devices, invite-by-email links, and reminders while the app is open."
+  "sha256": "2690bbc18632c82e6db500a8e8fb5ba5eb6b99eabc3c58e5e870da87e4e12b8e",
+  "notes": "In-app updates, shared plans across devices, invite-by-email links, and reminders while the app is open."
 }
