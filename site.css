@@ -345,6 +345,7 @@ kbd{padding:.18em .42em;border-radius:5px;background:#fffdf7;border:1px solid va
 .dl-head h2 em{color:#c8e39a}
 .dl-head .section-lead{max-width:52ch;margin-top:1rem;color:#b9cdc0}
 .dl-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,22px);margin-top:clamp(26px,3.4vw,42px)}
+@media(min-width:1000px){.dl-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .dl-card{display:flex;flex-direction:column;gap:14px;min-width:0;padding:clamp(20px,2.6vw,32px);border-radius:24px}
 .dl-featured{background:#fbf8ef;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 26px 50px -30px rgba(0,0,0,.6)}
 .dl-portable{background:rgba(255,255,255,.055);border:1px solid rgba(238,243,234,.16);color:#eef3ea}

@@ -1,0 +1,6 @@
+/version.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
+/android-version.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache

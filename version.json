@@ -1,7 +1,7 @@
 {
-  "version": "1.4.3",
-  "url": "https://github.com/Winter23879/dayleaf/releases/download/v1.4.3/DayLeaf-Setup.exe",
+  "version": "1.4.4",
+  "url": "https://github.com/Winter23879/dayleaf/releases/download/v1.4.4/DayLeaf-Setup.exe",
   "page": "https://github.com/Winter23879/dayleaf/releases/latest",
-  "sha256": "567347937c04f97b8a95618971f6b501c44be6420d94e9bfa0277d36fedf42cb",
-  "notes": "Log in or sign up at the top right of Today. Select your initials to add a synced profile photo. Windows setup also enables invitation links."
+  "sha256": "653b2b5bbb7f250ba8fe504d688305210d03cafac25a67347be6786d17b039f2",
+  "notes": "See your progress and how to earn each Small Wins badge. Sign in with the same account to sync with DayLeaf for Android."
 }
