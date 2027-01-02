@@ -1,7 +1,7 @@
 {
-  "version": "1.4.4",
-  "url": "https://github.com/Winter23879/dayleaf/releases/download/v1.4.4/DayLeaf-Setup.exe",
+  "version": "1.4.5",
+  "url": "https://github.com/Winter23879/dayleaf/releases/download/v1.4.5/DayLeaf-Setup.exe",
   "page": "https://github.com/Winter23879/dayleaf/releases/latest",
-  "sha256": "653b2b5bbb7f250ba8fe504d688305210d03cafac25a67347be6786d17b039f2",
-  "notes": "See your progress and how to earn each Small Wins badge. Sign in with the same account to sync with DayLeaf for Android."
+  "sha256": "d6a407a3561b70625650d9fd9ed2e09b942128cea366c3aaff4211b09c6005b5",
+  "notes": "Choose or change your username in the Account menu. DayLeaf now uses your username for greetings and never falls back to your email address."
 }
