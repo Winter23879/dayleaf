@@ -7,33 +7,34 @@
   var year = d.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- header state + active nav link ---------- */
-  var header = d.querySelector(".site-header");
-  function onScroll() {
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
-  }
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
+  /* ---------- horizontal chapters ---------- */
+  var track = d.querySelector(".chapter-track");
   var navLinks = Array.prototype.slice.call(d.querySelectorAll("[data-nav]"));
-  var navSections = navLinks
-    .map(function (a) { return d.getElementById(a.getAttribute("data-nav")); })
-    .filter(Boolean);
-  if ("IntersectionObserver" in window && navSections.length) {
-    var navIO = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach(function (a) {
-            if (a.getAttribute("data-nav") === entry.target.id)
-              a.setAttribute("aria-current", "location");
-            else a.removeAttribute("aria-current");
-          });
-        });
-      },
-      { rootMargin: "-42% 0px -52% 0px", threshold: 0 }
-    );
-    navSections.forEach(function (section) { navIO.observe(section); });
+  if (track) {
+    var chapters = Array.prototype.slice.call(track.children);
+    var index = function () { return Math.round(track.scrollLeft / track.clientWidth); };
+    var updateDock = function () {
+      var active = chapters[index()];
+      navLinks.forEach(function (link) {
+        if (active && link.dataset.nav === active.id) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    var turn = function (direction) {
+      var next = index() + direction;
+      if (!chapters[next]) return;
+      track.scrollTo({ left: next * track.clientWidth });
+    };
+    track.addEventListener("scroll", updateDock, { passive: true });
+    window.addEventListener("resize", updateDock);
+    updateDock();
+    d.addEventListener("keydown", function (event) {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+          event.target.closest("input, textarea, select, [contenteditable], [role=tablist]")) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      turn(event.key === "ArrowLeft" ? -1 : 1);
+    });
   }
 
   /* ---------- reveal on scroll ---------- */

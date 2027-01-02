@@ -45,27 +45,23 @@
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5h5.3L10 21l7.7-10.8h-5.4z"/></symbol>
 </defs></svg>
 
-<header class="site-header" id="top">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="DayLeaf — back to top">
-      <svg class="brand-leaf" aria-hidden="true"><use href="#i-leaf"/></svg><span>DayLeaf</span>
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#tour" data-nav="tour">Tour</a>
-      <a href="#options" data-nav="options">Options</a>
-      <a href="#live" data-nav="live">Live sessions</a>
-      <a href="#download" data-nav="download">Download</a>
-    </nav>
-    <a class="btn btn-primary btn-sm header-cta" href="#download">Download free <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  </div>
-</header>
+<nav class="chapter-dock" aria-label="Explore DayLeaf">
+  <a href="#top" data-nav="top" aria-current="location"><svg class="brand-leaf" aria-hidden="true"><use href="#i-leaf"/></svg><span>Home</span></a>
+  <a href="#tour" data-nav="tour"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg><span>Planner</span></a>
+  <a href="#live" data-nav="live"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>Sharing</span></a>
+  <a href="#options" data-nav="options"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span>Themes</span></a>
+  <a href="#download" data-nav="download" class="dock-download" aria-label="Get DayLeaf"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Get app</span></a>
+  <a href="#faq" data-nav="faq"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Help</span></a>
+</nav>
 
-<main id="main">
+<main id="main" class="chapter-track" tabindex="-1" aria-label="DayLeaf website chapters">
+<div class="chapter chapter-home" id="top">
 
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
+      <span class="brand hero-wordmark"><svg class="brand-leaf" aria-hidden="true"><use href="#i-leaf"/></svg>DayLeaf</span>
       <p class="eyebrow">Free planner for Windows and Android <span class="sep">·</span> Works offline <span class="sep">·</span> Optional sync</p>
       <h1 id="hero-title">Your day, with room to <em>breathe.</em></h1>
       <p class="lead">Plan your day on your PC or Android phone. Sign in with the same DayLeaf account on both to sync your personal planner and see your shared plans.</p>
@@ -78,6 +74,7 @@
         </a>
       </div>
       <p class="hero-meta"><span>v1.4.4</span><span>Windows 10 / 11</span><span>Android 8.0+</span></p>
+      <a class="chapter-next" href="#tour">Explore the planner <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
 
     <div class="hero-art">
@@ -135,7 +132,9 @@
 </section>
 
 <!-- ============ TOUR ============ -->
-<section class="section tour" id="tour" aria-labelledby="tour-title">
+</div>
+<div class="chapter" id="tour">
+<section class="section tour" aria-labelledby="tour-title">
   <div class="wrap">
     <div class="section-head split" data-reveal>
       <div>
@@ -242,7 +241,9 @@
 </section>
 
 <!-- ============ SIGNATURE: LIVE ============ -->
-<section class="signature" id="live" aria-labelledby="live-title">
+</div>
+<div class="chapter chapter-sharing" id="live">
+<section class="signature" aria-labelledby="live-title">
   <div class="wrap">
     <div class="sig-head" data-reveal>
       <div>
@@ -361,14 +362,16 @@
 </section>
 
 <!-- ============ OPTIONS / FIELD GUIDE ============ -->
-<section class="section options" id="options" aria-labelledby="options-title">
+</div>
+<div class="chapter chapter-style" id="options">
+<section class="section options" aria-labelledby="options-title">
   <div class="wrap">
     <div class="section-head split" data-reveal>
       <div>
         <p class="eyebrow">03 <span class="sep">—</span> The field guide</p>
         <h2 id="options-title">Every option, explained <em>like a friend would.</em></h2>
       </div>
-      <p class="section-lead">No feature soup. Here’s what each part of DayLeaf is for, and when you’d reach for it. Skim the bold bits — that’s the whole idea.</p>
+      <p class="section-lead">Make DayLeaf feel like yours. Try a theme, arrange your dashboard, and see which tools fit the way you plan.</p>
     </div>
 
     <div class="guide">
@@ -477,7 +480,9 @@
 </section>
 
 <!-- ============ DOWNLOAD ============ -->
-<section class="section download" id="download" aria-labelledby="download-title">
+</div>
+<div class="chapter chapter-download" id="download">
+<section class="section download" aria-labelledby="download-title">
   <div class="wrap">
     <div class="download-card" data-reveal>
       <svg class="dl-scene" viewBox="0 0 600 360" aria-hidden="true">
@@ -545,7 +550,9 @@
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="section faq" id="faq" aria-labelledby="faq-title">
+</div>
+<div class="chapter" id="faq">
+<section class="section faq" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
     <div class="faq-intro" data-reveal>
       <p class="eyebrow">05 <span class="sep">—</span> Good to know</p>
@@ -573,7 +580,7 @@
       </details>
       <details>
         <summary>How do live updates and notifications work?</summary>
-        <p>Signed-in members see shared plan changes through Firebase. Allow notifications and keep DayLeaf open for start-day alerts and timed reminders. For app updates, open Settings → Updates and choose Check for updates.</p>
+        <p>Signed-in members see shared plan changes through Firebase. Allow notifications and keep DayLeaf open for start-day alerts and timed reminders. To check for an app update, open Settings → Updates. On Android, open the downloaded APK and confirm the update to keep your planner.</p>
       </details>
       <details>
         <summary>Installer or portable ZIP — which should I choose?</summary>
@@ -594,25 +601,25 @@
     </div>
   </div>
 </section>
-</main>
-
 <footer class="site-footer">
   <div class="wrap footer-main">
     <div class="footer-brand">
       <a class="brand" href="#top" aria-label="DayLeaf — back to top"><svg class="brand-leaf" aria-hidden="true"><use href="#i-leaf"/></svg><span>DayLeaf</span></a>
-      <p>A calmer way to run your day. Made for Windows, with care for the small things.</p>
+      <p>A calmer way to run your day, on Windows and Android.</p>
     </div>
     <nav class="footer-cols" aria-label="Footer">
-      <div><h4>DayLeaf</h4><a href="#tour">Tour</a><a href="#options">Options</a><a href="#live">Live sessions</a><a href="#download">Download</a></div>
+      <div><h4>DayLeaf</h4><a href="#tour">Planner</a><a href="#options">Themes</a><a href="#live">Sharing</a><a href="#download">Get DayLeaf</a></div>
       <div><h4>Get the app</h4><a href="https://github.com/Winter23879/dayleaf/releases/download/v1.4.4/DayLeaf-Setup.exe">Windows installer</a><a href="https://github.com/Winter23879/dayleaf/releases/download/v1.4.4/DayLeaf-Windows-x64.zip">Portable ZIP</a><a href="#android">Android APK</a><a href="https://github.com/Winter23879/dayleaf/releases/download/v1.4.4/SHA256SUMS.txt">SHA-256 checksums</a></div>
       <div><h4>Elsewhere</h4><a href="https://github.com/Winter23879/dayleaf">GitHub repository</a><a href="https://github.com/Winter23879/dayleaf/releases">Releases</a><a href="https://github.com/Winter23879/dayleaf/issues">Report an issue</a></div>
     </nav>
   </div>
   <div class="wrap footer-legal">
-    <p>© <span id="year">2027</span> DayLeaf · Free preview for Windows · Not affiliated with GitHub or Microsoft.</p>
+    <p>© <span id="year">2027</span> DayLeaf · Free for Windows and Android · Not affiliated with GitHub or Microsoft.</p>
     <p>Typefaces: DM Sans and Source Serif 4, under the SIL Open Font License. No cookies, no analytics, no website login.</p>
   </div>
 </footer>
+</div>
+</main>
 
 <script src="site.js" defer></script>
 </body>
