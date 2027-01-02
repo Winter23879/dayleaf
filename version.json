@@ -1,7 +1,7 @@
 {
-  "version": "1.4.2",
-  "url": "https://github.com/Winter23879/dayleaf/releases/download/v1.4.2/DayLeaf-Setup.exe",
+  "version": "1.4.3",
+  "url": "https://github.com/Winter23879/dayleaf/releases/download/v1.4.3/DayLeaf-Setup.exe",
   "page": "https://github.com/Winter23879/dayleaf/releases/latest",
-  "sha256": "4897530eacb10d7f8fd725674e3ff2699aeec973305e5b36564649bdaf24c81d",
-  "notes": "Cleaner sign-in/create account on the main page, plus shared plans, reminders, and in-app updates."
+  "sha256": "567347937c04f97b8a95618971f6b501c44be6420d94e9bfa0277d36fedf42cb",
+  "notes": "Log in or sign up at the top right of Today. Select your initials to add a synced profile photo. Windows setup also enables invitation links."
 }
