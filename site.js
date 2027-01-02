@@ -13,18 +13,55 @@
   if (track) {
     var chapters = Array.prototype.slice.call(track.children);
     var index = function () { return Math.round(track.scrollLeft / track.clientWidth); };
+    var lastLeft = track.scrollLeft;
     var updateDock = function () {
+      var left = track.scrollLeft;
+      if (left !== lastLeft) track.classList.toggle("going-back", left < lastLeft);
+      lastLeft = left;
       var active = chapters[index()];
       navLinks.forEach(function (link) {
         if (active && link.dataset.nav === active.id) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
     };
-    var turn = function (direction) {
-      var next = index() + direction;
-      if (!chapters[next]) return;
-      track.scrollTo({ left: next * track.clientWidth });
+    var showChapter = function (number, reset) {
+      var chapter = chapters[number];
+      if (!chapter) return;
+      if (reset) chapter.scrollTop = 0;
+      track.scrollTo({ left: number * track.clientWidth });
     };
+    navLinks.forEach(function (link, number) {
+      link.addEventListener("click", function (event) {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+        showChapter(number, true);
+      });
+    });
+    window.addEventListener("popstate", function () {
+      var number = chapters.findIndex(function (chapter) { return "#" + chapter.id === location.hash; });
+      if (number !== -1 || !location.hash) showChapter(Math.max(0, number), false);
+    });
+    var lastTurn = -Infinity;
+    track.addEventListener("wheel", function (event) {
+      if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      var current = index();
+      var direction = Math.sign(event.deltaY);
+      var chapter = chapters[current];
+      if (!chapter || !chapters[current + direction]) return;
+      // Read long chapters vertically, then keep turning in the same direction.
+      var remaining = direction > 0
+        ? chapter.scrollHeight - chapter.clientHeight - chapter.scrollTop
+        : chapter.scrollTop;
+      if (performance.now() - lastTurn < 400) {
+        event.preventDefault();
+        return;
+      }
+      if (remaining > 2) return;
+      event.preventDefault();
+      lastTurn = performance.now();
+      showChapter(current + direction, direction > 0);
+    }, { passive: false });
     track.addEventListener("scroll", updateDock, { passive: true });
     window.addEventListener("resize", updateDock);
     updateDock();
@@ -33,7 +70,7 @@
           event.target.closest("input, textarea, select, [contenteditable], [role=tablist]")) return;
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
-      turn(event.key === "ArrowLeft" ? -1 : 1);
+      showChapter(index() + (event.key === "ArrowLeft" ? -1 : 1), false);
     });
   }
 
@@ -48,7 +85,7 @@
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" }
+      { root: track, threshold: 0.08 }
     );
     reveals.forEach(function (el) { revealIO.observe(el); });
   } else {
